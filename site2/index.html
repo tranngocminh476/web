@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website 2 - Trần Ngọc Minh - K235480106050</title>
+<style>
+ body{font-family:sans-serif;max-width:640px;margin:40px auto;line-height:1.6}
+ table{border-collapse:collapse;width:100%;margin-top:12px}
+ td,th{border:1px solid #888;padding:8px;text-align:left}
+ th{background:#2b6cb0;color:#fff}
+ button{padding:8px 18px;font-size:16px;cursor:pointer}
+</style></head>
+<body>
+  <h1>Website 2 - Gọi API Node-RED</h1>
+  <p>Họ và tên: <b>Trần Ngọc Minh</b> | MSSV: <b>K235480106050</b><br>
+     Lớp: <b>K59KTP.K01</b> | Học phần: <b>Lập trình Web</b></p>
+  <button onclick="loadData()">Tải danh sách</button>
+  <p id="msg"></p>
+  <table id="tbl"><thead><tr><th>STT</th><th>Tên</th><th>Money</th></tr></thead><tbody></tbody></table>
+<script>
+async function loadData(){
+  const msg = document.getElementById('msg');
+  try{
+    const res = await fetch('/api/tacke');
+    const data = await res.json();
+    msg.textContent = data.msg + ' - Tổng money: ' + data.tong;
+    const tb = document.querySelector('#tbl tbody');
+    tb.innerHTML = '';
+    data.dssv.forEach((sv,i)=>{
+      tb.innerHTML += `<tr><td>${i+1}</td><td>${sv.name}</td><td>${sv.money}</td></tr>`;
+    });
+  }catch(e){ msg.textContent = 'Lỗi: ' + e; }
+}
+</script>
+</body></html>
