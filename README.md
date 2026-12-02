@@ -6,8 +6,8 @@
 | **Mã sinh viên** | K235480106050 |
 | **Lớp** | K59KTP.K01 |
 | **Học phần** | Lập trình Web |
-| **Website 1** | https://web1.<DOMAIN_CUA_BAN> |
-| **Website 2** | https://web2.<DOMAIN_CUA_BAN> |
+| **Website 1** | https://web1.<webminh.batman.id.vn> |
+| **Website 2** | https://web2.<web2minh.batman.id.vn> |
 
 ## Mục lục
 - [Bài tập 1: Hạ tầng máy chủ và đa tên miền](#bài-tập-1-hạ-tầng-máy-chủ-và-đa-tên-miền)
@@ -21,7 +21,8 @@
 
 Tạo máy ảo Ubuntu trên VMware Workstation, cấp tối thiểu 2 CPU, 4 GB RAM, 30 GB ổ đĩa, card mạng NAT/Bridged.
 
-> 📸 *Chèn ảnh:* `![Máy ảo Ubuntu](images/01-vmware-ubuntu.png)`
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 155221" src="https://github.com/user-attachments/assets/91aa403d-dce2-44c0-b327-0c4a534e36ea" />
+
 
 ## Bước 2. Cài đặt Docker và Docker Compose
 
@@ -33,25 +34,9 @@ docker --version
 docker compose version
 ```
 
-> 📸 *Chèn ảnh:* `![Phiên bản Docker](images/02-docker-version.png)`
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 170810" src="https://github.com/user-attachments/assets/d6d584fc-0bcf-4185-af70-d0f2580815a4" />
 
-## Bước 3. Tạo cấu trúc dự án
-
-```
-BTL_Web_TranNgocMinh_K235480106050/
-├── docker-compose.yml
-├── .env
-├── nginx/default.conf
-├── site1/index.html
-├── site2/index.html
-├── nodered/data/
-├── README.md
-└── images/
-```
-
-> 📸 *Chèn ảnh:* `![Cấu trúc thư mục](images/03-cau-truc.png)`
-
-## Bước 4. Viết docker-compose.yml
+## Bước 3. Viết docker-compose.yml
 
 Khởi chạy 5 dịch vụ: `nginx`, `nodered`, `mariadb`, `phpmyadmin`, `cloudflared`.
 
@@ -106,9 +91,11 @@ volumes:
   mariadb_data:
 ```
 
-> 📸 *Chèn ảnh:* `![docker-compose.yml](images/04-docker-compose.png)`
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 171419" src="https://github.com/user-attachments/assets/a7ceac31-ae7b-4bf3-bdd1-6c66584ebcf6" />
 
-## Bước 5. Tạo Cloudflare Tunnel
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 171433" src="https://github.com/user-attachments/assets/9c67e68a-6b32-4a51-8378-68f7b9b05fee" />
+
+## Bước 4. Tạo Cloudflare Tunnel
 
 1. Đăng nhập Cloudflare Zero Trust → **Networks → Tunnels → Create a tunnel**.
 2. Chọn **Cloudflared**, đặt tên tunnel, chọn môi trường **Docker** và copy token.
@@ -117,12 +104,13 @@ volumes:
 
 | Hostname | Service |
 |---|---|
-| `web1.<DOMAIN_CUA_BAN>` | `http://nginx:80` |
-| `web2.<DOMAIN_CUA_BAN>` | `http://nginx:80` |
+| `web1.<webminh.batman.id.vn>` | `http://nginx:80` |
+| `web2.<web2minh.batman.id.vnN>` | `http://nginx:80` |
 
-> 📸 *Chèn ảnh:* `![Cloudflare Tunnel Healthy](images/05-tunnel.png)`
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 171610" src="https://github.com/user-attachments/assets/76040ba0-e16b-4e96-9099-fd4acea543dd" />
 
-## Bước 6. Cấu hình Nginx cho 2 website (Virtual Host)
+
+## Bước 5. Cấu hình Nginx cho 2 website (Virtual Host)
 
 ```nginx
 # Website 1
@@ -142,18 +130,20 @@ server {
 }
 ```
 
-> 📸 *Chèn ảnh:* `![nginx.conf](images/06-nginx-conf.png)`
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 171904" src="https://github.com/user-attachments/assets/9c0a2888-1c0e-4a32-a08f-3a6467a2d9f9" />
 
-## Bước 7. Khởi chạy hệ thống
+
+## Bước 6. Khởi chạy hệ thống
 
 ```bash
 docker compose up -d
 docker ps
 ```
 
-> 📸 *Chèn ảnh:* `![docker ps](images/07-docker-ps.png)`
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 171701" src="https://github.com/user-attachments/assets/a09feb58-c1f3-4c99-858c-4bdccbc0c286" />
 
-## Bước 8. Mã nguồn Website 1
+
+## Bước 7. Mã nguồn Website 1,2
 
 ```html
 <!DOCTYPE html>
@@ -166,12 +156,24 @@ docker ps
   <p>Lớp: <b>K59KTP.K01</b></p>
   <p>Học phần: <b>Lập trình Web</b></p>
 </body></html>
+
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8">
+<title>Website 2 - Trần Ngọc Minh - K235480106050</title></head>
+<body style="font-family:sans-serif;text-align:center;margin-top:60px;line-height:1.8">
+  <h1>Website 2 - Bài tập lớn Lập trình Web</h1>
+  <p>Họ và tên: <b>Trần Ngọc Minh</b></p>
+  <p>Mã sinh viên: <b>K235480106050</b></p>
+  <p>Lớp: <b>K59KTP.K01</b></p>
+  <p>Học phần: <b>Lập trình Web</b></p>
+</body></html>
 ```
 
 ## Kết quả Bài tập 1
 
-> 📸 *Chèn ảnh:* `![Website 1](images/08-web1.png)`
-> 📸 *Chèn ảnh:* `![Website 2 (chưa gọi API)](images/09-web2.png)`
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 171645" src="https://github.com/user-attachments/assets/4c395925-d20b-409b-98d9-2ce2c88d8203" />
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 171650" src="https://github.com/user-attachments/assets/d40b0a3c-55ef-4549-9efc-4cc9e33d4ced" />
+
 
 ## Tổng kết và bài học kinh nghiệm (Bài tập 1)
 
@@ -211,7 +213,8 @@ msg.headers = {'Content-Type': 'application/json'};
 return msg;
 ```
 
-> 📸 *Chèn ảnh:* `![Flow Node-RED](images/10-nodered-flow.png)`
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 181523" src="https://github.com/user-attachments/assets/fe175103-44e3-45b2-8d13-8d24ff88e78e" />
+
 
 Kiểm thử cục bộ:
 
@@ -219,7 +222,8 @@ Kiểm thử cục bộ:
 curl http://localhost:1880/api/tacke
 ```
 
-> 📸 *Chèn ảnh:* `![curl kết quả](images/11-curl.png)`
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 181855" src="https://github.com/user-attachments/assets/8916a1a8-ccad-414c-bfb3-6f9bf8452830" />
+
 
 ## Bước 2. Định tuyến API qua Nginx (Reverse Proxy)
 
@@ -247,7 +251,8 @@ docker compose restart nginx
 
 Nhờ `proxy_pass`, trình duyệt gọi API cùng domain, cùng giao thức HTTPS với trang web nên không gặp lỗi CORS hay Mixed Content.
 
-> 📸 *Chèn ảnh:* `![API qua domain](images/12-api-domain.png)`
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 182351" src="https://github.com/user-attachments/assets/0e7292b6-70f1-481d-9666-3dfd294f961c" />
+
 
 ## Bước 3. Tích hợp Frontend (fetch API)
 
@@ -272,11 +277,12 @@ async function loadData(){
 </script>
 ```
 
-(Mã đầy đủ ở `site2/index.html`, có đủ họ tên, MSSV, lớp, học phần.)
 
 ## Kết quả Bài tập 2
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 182747" src="https://github.com/user-attachments/assets/1c048b14-afa4-4919-b6db-47c03408ff81" />
 
-> 📸 *Chèn ảnh:* `![Website 2 gọi API](images/13-web2-api.png)`
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 182751" src="https://github.com/user-attachments/assets/d0c31246-549f-4d49-a7e7-71fdb34728f4" />
+
 
 ## Tổng kết và bài học kinh nghiệm (Bài tập 2)
 
